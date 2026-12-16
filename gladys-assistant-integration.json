@@ -4,176 +4,301 @@
   "name": "Eau du Grand Lyon",
   "description": {
     "en": "Water consumption of Métropole de Lyon subscribers",
-    "fr": "Intégration Eau du Grand Lyon (Lyon water utility) pour Gladys Assistant.",
-    "de": "Eau du Grand Lyon (Lyon water utility)-Integration für Gladys Assistant.",
-    "es": "Integración de Eau du Grand Lyon (Lyon water utility) para Gladys Assistant."
+    "fr": "Consommation d'eau des abonnés de la Métropole de Lyon",
+    "de": "Wasserverbrauch der Abonnenten der Métropole de Lyon",
+    "es": "Consumo de agua de los abonados de la Métropole de Lyon"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-eau-du-grand-lyon-lyon-water-utility:1.0.0",
-  "gladys_version": ">=5.1.0",
+  "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-eau-du-grand-lyon-lyon-water-utility/main/cover.png",
   "categories": ["energy"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Sign in with the account of your Eau du Grand Lyon customer area. Data is daily, read from the online portal.",
+        "fr": "Connectez-vous avec le compte de votre espace client Eau du Grand Lyon. Les données sont journalières, lues sur le portail en ligne.",
+        "de": "Melden Sie sich mit dem Konto Ihres Eau-du-Grand-Lyon-Kundenbereichs an. Die Daten sind täglich und stammen vom Online-Portal.",
+        "es": "Inicie sesión con la cuenta de su área de cliente de Eau du Grand Lyon. Los datos son diarios y provienen del portal en línea."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://agence.eaudugrandlyon.com",
+          "label": {
+            "en": "Customer area",
+            "fr": "Espace client",
+            "de": "Kundenbereich",
+            "es": "Área de cliente"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "username",
+      "type": "string",
+      "label": {
+        "en": "Email",
+        "fr": "E-mail",
+        "de": "E-Mail",
+        "es": "Correo electrónico"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "description": {
+        "en": "Email of your customer area account.",
+        "fr": "E-mail de votre compte espace client.",
+        "de": "E-Mail Ihres Kundenkontos.",
+        "es": "Correo de su cuenta de cliente."
+      },
+      "placeholder": {
+        "en": "name@example.com",
+        "fr": "nom@exemple.fr",
+        "de": "name@beispiel.de",
+        "es": "nombre@ejemplo.es"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "required": true
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
+      "key": "daily_threshold",
+      "type": "number",
+      "label": {
+        "en": "Daily alert threshold (L)",
+        "fr": "Seuil d'alerte journalier (L)",
+        "de": "Tägliche Alarmschwelle (L)",
+        "es": "Umbral de alerta diario (L)"
+      },
+      "description": {
+        "en": "Fires the high consumption trigger above this volume per day. 0 disables it.",
+        "fr": "Déclenche « forte consommation » au-delà de ce volume par jour. 0 désactive.",
+        "de": "Löst „hoher Verbrauch“ über diesem Tagesvolumen aus. 0 deaktiviert.",
+        "es": "Activa «consumo elevado» por encima de este volumen diario. 0 lo desactiva."
+      },
       "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "default": 0,
+      "min": 0,
+      "max": 100000
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the portal is read, in seconds. Data changes once a day.",
+        "fr": "Fréquence de lecture du portail, en secondes. Les données changent une fois par jour.",
+        "de": "Wie oft das Portal gelesen wird, in Sekunden. Die Daten ändern sich einmal täglich.",
+        "es": "Frecuencia de lectura del portal, en segundos. Los datos cambian una vez al día."
       },
       "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
+      "default": 3600,
+      "min": 600,
+      "max": 86400
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
+      "timeout_seconds": 60
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "consumption_updated",
+      "label": {
+        "en": "New daily consumption",
+        "fr": "Nouvelle consommation journalière",
+        "de": "Neuer Tagesverbrauch",
+        "es": "Nuevo consumo diario"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The portal published the consumption of a new day.",
+        "fr": "Le portail a publié la consommation d'un nouveau jour.",
+        "de": "Das Portal hat den Verbrauch eines neuen Tages veröffentlicht.",
+        "es": "El portal publicó el consumo de un nuevo día."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Meter",
+            "fr": "Compteur",
+            "de": "Zähler",
+            "es": "Contador"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "day",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Day",
+            "fr": "Jour",
+            "de": "Tag",
+            "es": "Día"
+          }
+        },
+        {
+          "key": "liters",
+          "type": "number",
+          "label": {
+            "en": "Liters",
+            "fr": "Litres",
+            "de": "Liter",
+            "es": "Litros"
+          }
+        }
+      ]
+    },
+    {
+      "key": "high_consumption",
+      "label": {
+        "en": "High consumption",
+        "fr": "Forte consommation",
+        "de": "Hoher Verbrauch",
+        "es": "Consumo elevado"
+      },
+      "description": {
+        "en": "A day went over the daily alert threshold (possible leak).",
+        "fr": "Un jour a dépassé le seuil d'alerte (fuite possible).",
+        "de": "Ein Tag überschritt die Alarmschwelle (mögliches Leck).",
+        "es": "Un día superó el umbral de alerta (posible fuga)."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Meter",
+            "fr": "Compteur",
+            "de": "Zähler",
+            "es": "Contador"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "day",
+          "type": "string",
+          "label": {
+            "en": "Day",
+            "fr": "Jour",
+            "de": "Tag",
+            "es": "Día"
+          }
+        },
+        {
+          "key": "liters",
+          "type": "number",
+          "label": {
+            "en": "Liters",
+            "fr": "Litres",
+            "de": "Liter",
+            "es": "Litros"
+          }
+        },
+        {
+          "key": "threshold",
+          "type": "number",
+          "label": {
+            "en": "Threshold",
+            "fr": "Seuil",
+            "de": "Schwelle",
+            "es": "Umbral"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_consumption",
+      "label": {
+        "en": "Refresh the consumption",
+        "fr": "Actualiser la consommation",
+        "de": "Verbrauch aktualisieren",
+        "es": "Actualizar el consumo"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "description": {
+        "en": "Read the portal now and update the meter.",
+        "fr": "Lit le portail maintenant et met à jour le compteur.",
+        "de": "Liest das Portal jetzt und aktualisiert den Zähler.",
+        "es": "Lee el portal ahora y actualiza el contador."
+      },
+      "timeout_seconds": 60,
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "day",
+          "type": "string",
+          "label": {
+            "en": "Day",
+            "fr": "Jour",
+            "de": "Tag",
+            "es": "Día"
+          }
+        },
+        {
+          "key": "liters",
+          "type": "number",
+          "label": {
+            "en": "Liters",
+            "fr": "Litres",
+            "de": "Liter",
+            "es": "Litros"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "water_status",
+      "label": {
+        "en": "Water consumption",
+        "fr": "Consommation d'eau",
+        "de": "Wasserverbrauch",
+        "es": "Consumo de agua"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Daily consumption, meter index and connection state.",
+        "fr": "Consommation du jour, index du compteur et état de la connexion.",
+        "de": "Tagesverbrauch, Zählerstand und Verbindungsstatus.",
+        "es": "Consumo diario, índice del contador y estado de la conexión."
+      },
+      "icon": "droplet",
+      "action_timeout_seconds": 60
     }
-  ]
+  ],
+  "countries": ["FR"]
 }

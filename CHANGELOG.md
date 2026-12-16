@@ -12,6 +12,16 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the Eau du Grand Lyon integration, created from the Gladys JavaScript template.
+- Water meter device (daily consumption in liters, meter index in m³) read from the Eau du Grand Lyon customer portal. The portal endpoints are assumptions, to be checked against the real portal.
+- Scene triggers `consumption_updated` and `high_consumption` (configurable daily threshold), scene action `refresh_consumption`, dashboard widget `water_status`.
+- Descriptions and texts in English, French, German and Spanish; documentation in the four languages; new cover.
+
+### Changed
+
+- Cloud only, France only (`countries: ["FR"]`, Gladys 5.3.0 or later). SDK `@gladysassistant/integration-sdk` already at its latest version (0.16.1).
+
+### Removed
+
+- Demo devices and the Open-Meteo example of the template.
 
 [Unreleased]: https://github.com/gboulvin/gladys-eau-du-grand-lyon-lyon-water-utility/commits/main

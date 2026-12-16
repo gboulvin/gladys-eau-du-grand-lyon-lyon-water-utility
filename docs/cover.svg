@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b4f8a"/>
+      <stop offset="1" stop-color="#0a8fb8"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="534" fill="url(#bg)"/>
+  <path d="M0 440 Q100 410 200 440 T400 440 T600 440 T800 440 V534 H0Z" fill="#ffffff" fill-opacity="0.15"/>
+  <path d="M0 475 Q100 445 200 475 T400 475 T600 475 T800 475 V534 H0Z" fill="#ffffff" fill-opacity="0.15"/>
+  <path d="M400 50 C400 50 300 170 300 235 A100 100 0 0 0 500 235 C500 170 400 50 400 50Z" fill="#ffffff"/>
+  <path d="M355 240 A48 48 0 0 0 400 285" fill="none" stroke="#0a8fb8" stroke-width="10" stroke-linecap="round"/>
+  <text x="400" y="375" font-family="DejaVu Sans, Arial, sans-serif" font-size="68" font-weight="bold" fill="#ffffff" text-anchor="middle">Eau du Grand Lyon</text>
+  <text x="400" y="418" font-family="DejaVu Sans, Arial, sans-serif" font-size="26" fill="#ffffff" fill-opacity="0.9" text-anchor="middle">Consommation d'eau · Gladys Assistant</text>
+</svg>
