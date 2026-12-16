@@ -1,45 +1,37 @@
 // -----------------------------------------------------------------------------
-// Integration configuration.
-//
-// The configuration is filled in by the user in Gladys, from the `config_schema`
-// declared in `gladys-assistant-integration.json`. The SDK fetches it for you
-// (`gladys.getConfig()`) and notifies you of every change through
-// `gladys.onConfigUpdated()`.
-//
-// This module only provides defaults and normalizes the received object, so the
-// rest of the code never has to deal with `undefined`.
+// Integration configuration, filled in by the user from the manifest
+// `config_schema`. Defaults MUST stay consistent with the manifest `default`s.
 // -----------------------------------------------------------------------------
 
-// Defaults: they MUST stay consistent with the `default` values declared in the
-// `config_schema` of the manifest.
 export const DEFAULT_CONFIG = {
-  latitude: 48.8566, // Paris
-  longitude: 2.3522,
-  unit: 'celsius', // 'celsius' | 'fahrenheit'
-  // Seconds between two reads of the polled sensors. Gladys polls at most once
-  // a minute: slower intervals are applied by skipping polls (see
-  // createPoller in src/devices/index.js).
-  poll_frequency: 300,
-  // Reserved key (NOT in config_schema): because the manifest declares both
-  // 'local' and 'cloud' in its `transports` field, Gladys shows a standard
-  // "Prefer the local connection" toggle and sends the user's choice here.
-  // Read-only for the integration; defaults to true.
+  // Water data changes once a day: asking more often only loads the portal.
+  poll_frequency: 3600,
+  // Daily volume (liters) above which the `high_consumption` trigger fires.
+  // 0 disables the alert.
+  daily_threshold: 0,
+  // Reserved key (NOT in config_schema), only for integrations declaring both
+  // transports. Kept for completeness: this one is cloud only.
   GLADYS_PREFER_LOCAL: true,
 };
 
 /**
- * Merge the user config with the defaults.
+ * Merge the user config with the defaults, forcing the types (a form sends
+ * strings). Credentials are kept as given, never logged.
  * @param {Record<string, unknown>} raw config returned by the SDK
  */
 export function normalizeConfig(raw = {}) {
   return {
     ...DEFAULT_CONFIG,
     ...raw,
-    // Force the types: config may arrive as strings from a form.
-    latitude: Number(raw.latitude ?? DEFAULT_CONFIG.latitude),
-    longitude: Number(raw.longitude ?? DEFAULT_CONFIG.longitude),
+    username: typeof raw.username === 'string' ? raw.username.trim() : '',
+    password: typeof raw.password === 'string' ? raw.password : '',
     poll_frequency: Number(raw.poll_frequency ?? DEFAULT_CONFIG.poll_frequency),
-    // The preference is a boolean; anything but an explicit false means true.
+    daily_threshold: Number(raw.daily_threshold ?? DEFAULT_CONFIG.daily_threshold),
     GLADYS_PREFER_LOCAL: raw.GLADYS_PREFER_LOCAL !== false,
   };
+}
+
+/** True when the credentials needed to call the portal are filled in. */
+export function hasCredentials(config) {
+  return Boolean(config.username && config.password);
 }
