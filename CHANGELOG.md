@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-16
+
 ### Added
 
 - Water meter device (daily consumption in liters, meter index in m³) read from the Eau du Grand Lyon customer portal. The portal endpoints are assumptions, to be checked against the real portal.
@@ -24,4 +26,5 @@ the notes of the version's GitHub Release.
 
 - Demo devices and the Open-Meteo example of the template.
 
-[Unreleased]: https://github.com/gboulvin/gladys-eau-du-grand-lyon-lyon-water-utility/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-eau-du-grand-lyon-lyon-water-utility/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-eau-du-grand-lyon-lyon-water-utility/releases/tag/v1.1.0
